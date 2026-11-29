@@ -1,0 +1,58 @@
+name: Construire l'application Mac
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    name: macOS (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-14
+            label: Apple Silicon (M1, M2, M3, M4)
+          - runner: macos-15-intel
+            label: Intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Tests automatiques (sur macOS)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q -ra
+
+      - name: Construire l'application et le .dmg
+        run: bash packaging/build_macos.sh
+
+      - name: Mettre le .dmg à disposition
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDF-Atelier-macOS-${{ runner.arch }}
+          path: dist/*.dmg
+          retention-days: 30
+
+      - name: Publier dans les « Releases » (versions taguées)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.dmg
+          name: PDF Atelier ${{ github.ref_name }}
+          body_path: docs/NOTES-DE-VERSION.md

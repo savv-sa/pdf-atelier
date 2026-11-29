@@ -1,0 +1,15 @@
+PDF ATELIER — INSTALLATION
+
+1. Faites glisser l'icône « PDF Atelier » sur le dossier « Applications ».
+2. Ouvrez le dossier Applications, faites un clic droit (ou Ctrl + clic) sur
+   « PDF Atelier », puis choisissez « Ouvrir ». Confirmez avec « Ouvrir ».
+   (Cette étape n'est nécessaire qu'à la toute première ouverture.)
+3. Si macOS indique que l'application ne peut pas être ouverte :
+   ouvrez Réglages Système > Confidentialité et sécurité, descendez jusqu'au
+   message concernant « PDF Atelier » et cliquez sur « Ouvrir quand même ».
+
+Ensuite, lancez PDF Atelier comme n'importe quelle application
+(Launchpad, Dock ou dossier Applications).
+
+Désinstallation : faites glisser « PDF Atelier » du dossier Applications
+vers la Corbeille.
