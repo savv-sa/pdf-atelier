@@ -7,6 +7,7 @@ distribuée gratuitement ou commercialement.
 |---|---|---|---|
 | Qt 6 / PySide6 | Interface | LGPL v3 | Utilisation libre ; Qt est inclus sous forme de bibliothèques séparées remplaçables |
 | pypdf | Manipulation PDF | BSD-3-Clause | Aucune contrainte particulière |
+| cryptography | Déchiffrement AES | Apache 2.0 / BSD | Aucune contrainte particulière |
 | pikepdf | Compression, chiffrement | MPL 2.0 | Fichiers de pikepdf inchangés : aucune contrainte |
 | qpdf (inclus dans pikepdf) | Moteur PDF | Apache 2.0 | Aucune contrainte particulière |
 | PDFium / pypdfium2 | Rendu des pages | Apache 2.0 / BSD-3 | Aucune contrainte particulière |
