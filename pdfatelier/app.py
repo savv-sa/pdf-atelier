@@ -107,7 +107,19 @@ def _auto_test(app, win) -> int:
         security.protect_pdf(d / "c.pdf", d / "p.pdf", "test1234")
         render.pdf_to_images(merged, d, fmt="png", dpi=50)
         assert "Signé" in render.page_text(d / "t.pdf", 0)
-        print("Moteurs OCR disponibles :", ocr.available_engines() or "aucun")
+        engines = ocr.available_engines()
+        print("Moteurs OCR disponibles :", engines or "aucun")
+        if engines:
+            from PIL import Image, ImageDraw, ImageFont
+            from .resources import resource_path
+            img = Image.new("RGB", (1400, 300), "white")
+            font = ImageFont.truetype(str(resource_path("fonts", "DejaVuSans.ttf")), 72)
+            ImageDraw.Draw(img).text((40, 100), "Bonjour le monde", fill="black", font=font)
+            img.save(d / "ocr.png")
+            res = ocr.ocr_images([d / "ocr.png"], d / "ocr.pdf", ["fr"])
+            assert "Bonjour" in res.full_text, res.full_text
+            assert "Bonjour" in render.page_text(d / "ocr.pdf", 0)
+            print("OCR OK :", res.full_text.splitlines()[-1])
     print("AUTO-TEST OK")
     return 0
 
