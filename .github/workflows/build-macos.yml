@@ -16,18 +16,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-14
+          - runner: macos-15
             label: Apple Silicon (M1, M2, M3, M4)
           - runner: macos-15-intel
             label: Intel
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+
+      - name: Installer qpdf (Mac Intel : pikepdf doit être compilé)
+        if: runner.arch == 'X64'
+        run: brew install qpdf pkg-config
 
       - name: Installer les dépendances
         run: |
@@ -43,7 +47,7 @@ jobs:
         run: bash packaging/build_macos.sh
 
       - name: Mettre le .dmg à disposition
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: PDF-Atelier-macOS-${{ runner.arch }}
           path: dist/*.dmg
