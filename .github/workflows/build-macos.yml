@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Installer qpdf (Mac Intel : pikepdf doit être compilé)
+      - name: "Installer qpdf (Mac Intel, pikepdf doit être compilé)"
         if: runner.arch == 'X64'
         run: brew install qpdf pkg-config
 
