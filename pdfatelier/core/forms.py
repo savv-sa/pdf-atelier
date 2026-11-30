@@ -156,4 +156,18 @@ def _flatten_with_pdfium(path) -> None:
         tmp = Path(str(path) + ".flat")
         doc.save(str(tmp))
         doc.close()
-    tmp.replace(path)
+    # Retire la définition des champs : le formulaire n'est plus modifiable
+    import pikepdf
+    with pikepdf.open(str(tmp)) as pdf:
+        if "/AcroForm" in pdf.Root:
+            del pdf.Root["/AcroForm"]
+        for page in pdf.pages:
+            annots = page.obj.get("/Annots")
+            if annots is not None:
+                keep = [a for a in annots if a.get("/Subtype") != "/Widget"]
+                if keep:
+                    page.obj["/Annots"] = pikepdf.Array(keep)
+                else:
+                    del page.obj["/Annots"]
+        pdf.save(str(path))
+    tmp.unlink(missing_ok=True)

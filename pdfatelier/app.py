@@ -124,5 +124,27 @@ def _auto_test(app, win) -> int:
     return 0
 
 
+def _log_startup_error() -> None:
+    """Écrit un rapport si l'application ne parvient pas à démarrer."""
+    from pathlib import Path
+    log_dir = Path.home() / "Library" / "Logs" / "PDF Atelier" if sys.platform == "darwin" \
+        else Path.home() / ".pdfatelier" / "logs"
+    try:
+        log_dir.mkdir(parents=True, exist_ok=True)
+        (log_dir / "erreur-demarrage.log").write_text(traceback.format_exc(), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def run() -> int:
+    try:
+        return main()
+    except SystemExit:
+        raise
+    except BaseException:
+        _log_startup_error()
+        raise
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())

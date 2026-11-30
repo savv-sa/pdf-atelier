@@ -9,6 +9,13 @@
 **Installation :** ouvrez le `.dmg`, glissez PDF Atelier dans Applications, puis la première fois
 faites clic droit > Ouvrir. Guide complet : docs/INSTALLATION.md.
 
+### Version 1.0.1
+- Correction : l'application s'arrêtait au démarrage sur macOS 13 (Ventura) et plus ancien.
+  Elle fonctionne désormais dès macOS 11 (Big Sur). Un contrôle automatique vérifie
+  maintenant ce point à chaque construction.
+- Formulaires « figés » : les champs sont entièrement retirés après remplissage.
+- En cas d'erreur au démarrage, un rapport est écrit dans ~/Library/Logs/PDF Atelier/.
+
 ### Version 1.0.0
 Première version : 16 outils (fusion, division, suppression, organisation, rotation, images ↔ PDF,
 documents → PDF, PDF → Word, remplissage et modification, signature, annotations, compression,
