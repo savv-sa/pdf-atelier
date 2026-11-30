@@ -9,7 +9,7 @@ Durée : 2 minutes. Aucune connaissance technique nécessaire.
    - « Apple M1 », « M2 », « M3 », « M4 »… → vous avez un **Mac Apple Silicon** ;
    - « Intel » → vous avez un **Mac Intel**.
 
-macOS 11 (Big Sur) ou plus récent est nécessaire.
+macOS 12 (Monterey) ou plus récent est nécessaire.
 
 ## 2. Télécharger
 

@@ -26,8 +26,8 @@ echo "==> Signature ad hoc (nécessaire sur les Mac Apple Silicon)"
 codesign --force --deep --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 
-echo "==> Compatibilité : macOS 11 minimum pour tous les composants"
-python3 packaging/check_macos_min.py "$APP" 11.0
+echo "==> Compatibilité : macOS 12 minimum pour tous les composants"
+python3 packaging/check_macos_min.py "$APP" 12.0
 
 echo "==> Vérification de l'application construite"
 QT_QPA_PLATFORM=offscreen "$APP/Contents/MacOS/PDF Atelier" --auto-test

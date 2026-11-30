@@ -2,7 +2,7 @@
 PySide6-Essentials>=6.7,<7      # interface (LGPL v3)
 pypdf>=5.0,<7                   # manipulation PDF (BSD-3)
 cryptography>=42               # déchiffrement AES des PDF protégés (Apache 2.0 / BSD)
-pikepdf>=8.15,<11               # compression, chiffrement (MPL 2.0) — inclut qpdf (Apache 2.0)
+pikepdf>=8.13,<11               # compression, chiffrement (MPL 2.0) — inclut qpdf (Apache 2.0)
 pypdfium2>=4.30,<6            # affichage des pages (Apache 2.0 / BSD-3)
 Pillow>=10.0,<14                # images (licence MIT-CMU / HPND)
 reportlab>=4.0,<6               # écriture de texte et dessins (BSD)

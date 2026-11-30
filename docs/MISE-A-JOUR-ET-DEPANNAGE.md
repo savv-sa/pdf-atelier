@@ -28,7 +28,7 @@ l'étiquette correspondante (ex. `v1.0.1`). Le `.dmg` apparaît alors dans **Rel
 | « Le fichier est endommagé et ne peut pas être lu » | Le PDF est abîmé. Essayez de l'ouvrir dans Aperçu puis Fichier > Exporter au format PDF, et utilisez le nouveau fichier. |
 | On vous demande un mot de passe | Le PDF est protégé : saisissez son mot de passe. Sans lui, le logiciel ne peut pas (et ne doit pas) l'ouvrir. |
 | « LibreOffice est nécessaire » | Installez LibreOffice (gratuit) pour convertir Word/Excel/PowerPoint. Les autres outils fonctionnent sans. |
-| « Aucun moteur de reconnaissance de texte » | L'OCR intégré demande macOS 11 ou plus récent. Sinon : installez Tesseract avec Homebrew (`brew install tesseract tesseract-lang`). |
+| « Aucun moteur de reconnaissance de texte » | Le logiciel demande macOS 12 ou plus récent. Sinon : installez Tesseract avec Homebrew (`brew install tesseract tesseract-lang`). |
 | « Mémoire insuffisante » | Fermez d'autres applications, ou divisez d'abord le document en plusieurs parties. |
 | Le résultat ne remplace pas votre fichier | C'est voulu : l'original n'est jamais écrasé. Choisissez un autre nom ou supprimez l'ancien vous-même. |
 | Une erreur inattendue s'affiche | Cliquez sur « Détails techniques », copiez le texte et transmettez-le (par exemple dans l'onglet « Issues » du dépôt GitHub). Votre fichier d'origine n'a pas été modifié. |

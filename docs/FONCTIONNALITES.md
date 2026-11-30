@@ -51,6 +51,6 @@ sur de vrais Mac (Apple Silicon et Intel) avant chaque construction de l'applica
 - **Signature** : il s'agit d'une signature visuelle (image), pas d'une signature électronique certifiée
   (certificat numérique, valeur légale renforcée).
 - **OCR** : la qualité dépend du scan (une résolution d'au moins 200 DPI est recommandée). L'écriture
-  manuscrite est mal reconnue. Le moteur intégré de macOS requiert macOS 11 ou plus récent.
+  manuscrite est mal reconnue. Le logiciel requiert macOS 12 (Monterey) ou plus récent.
 - **Compression** : les PDF composés surtout de texte se réduisent peu (ils sont déjà légers).
 - **Polices** : 6 familles proposées (Helvetica, Times, Courier et DejaVu Sans/Serif/Mono).

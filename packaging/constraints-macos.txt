@@ -1,7 +1,7 @@
-# Versions figées pour que l'application fonctionne dès macOS 11 (Big Sur),
+# Versions figées pour que l'application fonctionne dès macOS 12 (Monterey),
 # sur Mac Apple Silicon comme sur Mac Intel. Les versions plus récentes de
 # ces bibliothèques exigent macOS 13, 14 ou 15.
 PySide6-Essentials==6.7.3
 shiboken6==6.7.3
-pikepdf==8.15.1
+pikepdf==8.13.0
 pypdfium2==5.9.0

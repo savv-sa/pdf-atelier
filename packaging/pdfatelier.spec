@@ -71,7 +71,7 @@ if sys.platform == "darwin":
             "CFBundleVersion": APP_VERSION,
             "CFBundleDevelopmentRegion": "fr",
             "CFBundleLocalizations": ["fr"],
-            "LSMinimumSystemVersion": "11.0",
+            "LSMinimumSystemVersion": "12.0",
             "NSHighResolutionCapable": True,
             "NSRequiresAquaSystemAppearance": True,
             "LSApplicationCategoryType": "public.app-category.productivity",
